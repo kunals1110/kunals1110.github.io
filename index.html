@@ -202,8 +202,15 @@ section{padding-block:60px;border-top:1px solid var(--line)}
 /* credits */
 .credits{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .credits>*{min-width:0}
-.certs{grid-column:1/-1;display:grid;gap:14px}
-.certlist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.certs{display:grid;gap:14px;align-content:start}
+.certlist{display:grid;grid-template-columns:1fr;gap:10px}
+.clubs{display:grid;gap:6px;align-content:start}
+.clublist{list-style:none;margin:0;padding:0;display:grid}
+.clublist li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.clublist li:first-child{border-top:none}
+.clublist i{width:9px;height:9px;border-radius:3px}
+.clublist b{font-weight:600;min-width:0}
+.clublist span{color:var(--muted);font-size:13.5px;text-align:right}
 .cert{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:11px;border:1px solid var(--line);background:var(--bg);text-decoration:none;min-width:0}
 .cert:hover{border-color:var(--accent)}
 .cert>span:nth-child(2){display:grid;gap:2px;min-width:0;flex:1}
@@ -512,6 +519,16 @@ body.intro-on{overflow:hidden}
         <dt>Code</dt><dd>Python, PyTorch, Java, C++, SQL, JavaScript, Swift, React, Node.js, REST APIs</dd>
         <dt>Tools</dt><dd>Google Analytics, Excel, Google Sheets, Figma, Jira, Adobe Creative Suite, GitHub</dd>
       </dl>
+    </div>
+    <div class="panel clubs">
+      <div class="eyebrow">Clubs &amp; organizations</div>
+      <ul class="clublist">
+        <li><i style="background:var(--s1)" aria-hidden="true"></i><b>BU Product Management Ready</b><span>Project Lead</span></li>
+        <li><i style="background:var(--s5)" aria-hidden="true"></i><b>BU Marketing Club</b><span>Member</span></li>
+        <li><i style="background:var(--s6)" aria-hidden="true"></i><b>Hack4Impact</b><span>Technical Fellow</span></li>
+        <li><i style="background:var(--s2)" aria-hidden="true"></i><b>Unrestricted</b><span>Marketing Team</span></li>
+        <li><i style="background:var(--s4)" aria-hidden="true"></i><b>Songwriting Club</b><span>Member</span></li>
+      </ul>
     </div>
     <div class="panel certs">
       <div class="eyebrow">Certifications</div>
