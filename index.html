@@ -156,6 +156,10 @@ section{padding-block:60px;border-top:1px solid var(--line)}
 .demo:hover .playbtn{transform:scale(1.08)}
 .demolabel{position:absolute;left:12px;bottom:12px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#fff;background:rgba(10,12,40,.7);padding:5px 9px;border-radius:6px}
 .demo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.demo.proto{aspect-ratio:1400/990;background:#fff}
+.demo.proto img{object-position:top center}
+.protolink{display:inline-block;margin-top:8px;color:var(--accent);text-decoration:none;font-size:11.5px}
+.protolink:hover{text-decoration:underline}
 .soundbtn{cursor:pointer;color:var(--ink);font:inherit;font-weight:600;font-size:14.5px}
 .soundbtn svg{width:18px;height:18px;fill:currentColor}
 .soundbtn span{display:inline-block;min-width:6.6em;text-align:left}
@@ -451,6 +455,12 @@ body.intro-on{overflow:hidden}
           <li>Defined the MVP after <b>10 user interviews</b> showed scattered group chats led to missed tasks and uneven workloads, then designed a <span class="stat">12-screen</span> Figma prototype with per-member progress bars, peer badges, and nudges.</li>
         </ul>
         <div class="sub"><span><b>Best Creative Product</b></span><span><b>Best Presentation</b></span><span><b>2nd</b> overall</span></div>
+        <button type="button" class="demo proto" data-embed="https://embed.figma.com/proto/hw1dYYjOxz7PmK7CKIU3bY/Ontrack---PMReady-2026?node-id=84-84&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=83%3A73&amp;embed-host=share" data-title="Ontrack Figma prototype" aria-label="Open the interactive Ontrack prototype">
+          <img src="ontrack.jpg" alt="" loading="lazy" width="1400" height="990">
+          <span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="demolabel">Try the prototype</span>
+        </button>
+        <a class="protolink mono" href="https://www.figma.com/proto/hw1dYYjOxz7PmK7CKIU3bY/Ontrack---PMReady-2026?node-id=84-84&amp;p=f&amp;t=uvuboNGD9DY10WsW-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=83%3A73&amp;show-proto-sidebar=1" target="_blank" rel="noopener">Open full screen in Figma ↗</a>
         <div class="tags" data-tags></div>
       </div>
       <div class="when">Sep 2025 – Now</div>
@@ -803,8 +813,8 @@ body.intro-on{overflow:hidden}
   b.addEventListener('click',function(){
     if(b.querySelector('iframe'))return;
     var f=document.createElement('iframe');
-    f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';
-    f.title='Postmark demo video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+    f.src=b.dataset.embed?b.dataset.embed:'https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';
+    f.title=b.dataset.title||'Postmark demo video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
     b.innerHTML='';b.appendChild(f);b.style.cursor='default';b.removeAttribute('aria-label');
   });
 });
