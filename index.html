@@ -156,6 +156,10 @@ section{padding-block:60px;border-top:1px solid var(--line)}
 .demo:hover .playbtn{transform:scale(1.08)}
 .demolabel{position:absolute;left:12px;bottom:12px;font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#fff;background:rgba(10,12,40,.7);padding:5px 9px;border-radius:6px}
 .demo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vizwrap{display:grid;gap:12px;margin-bottom:20px;padding:22px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.vizhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.vizhead p{margin:0;color:var(--muted);font-size:14px}
+.demo.viz{width:100%;margin-top:0}
 .demo.proto{aspect-ratio:1400/990;background:#fff}
 .demo.proto img{object-position:top center}
 .protolink{display:inline-block;margin-top:8px;color:var(--accent);text-decoration:none;font-size:11.5px}
@@ -544,6 +548,14 @@ body.intro-on{overflow:hidden}
       </div>
     </a>
   </div>
+  <div class="vizwrap">
+    <div class="vizhead"><span class="eyebrow">Music visualizer</span><p>Press play to watch it right here.</p></div>
+    <button type="button" class="demo viz" data-yt="_vV57k9RW7w" data-title="kunal music visualizer" aria-label="Play the music visualizer">
+      <img src="https://i.ytimg.com/vi/_vV57k9RW7w/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/_vV57k9RW7w/hqdefault.jpg'" alt="" loading="lazy" width="1280" height="720">
+      <span class="playbtn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      <span class="demolabel">Watch the visualizer</span>
+    </button>
+  </div>
   <div class="artist">
     <div class="panel">
       <div class="big">
@@ -812,6 +824,7 @@ body.intro-on{overflow:hidden}
 [].forEach.call(document.querySelectorAll('.demo'),function(b){
   b.addEventListener('click',function(){
     if(b.querySelector('iframe'))return;
+    try{document.querySelectorAll('.rlz.on').forEach(function(c){c.dispatchEvent(new MouseEvent('mouseleave'))});}catch(e){}
     var f=document.createElement('iframe');
     f.src=b.dataset.embed?b.dataset.embed:'https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0';
     f.title=b.dataset.title||'Postmark demo video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
