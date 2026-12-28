@@ -799,7 +799,7 @@ body.intro-on{overflow:hidden}
     if(audio.src!==c.dataset.preview){audio.src=c.dataset.preview;audio.currentTime=0;}
     audio.volume=0;
     var p=audio.play();if(p&&p.catch)p.catch(function(){c.querySelector('.rstate').textContent='Turn on previews first';unlocked=false;sb.setAttribute('aria-pressed','false');sb.querySelector('span').textContent='Previews off';});
-    fade(.8);
+    fade(.45);
   }
   cards.forEach(function(c){
     c.addEventListener('mouseenter',function(){if(hoverable)start(c)});
